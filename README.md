@@ -4,7 +4,12 @@
 
 A full-stack platform that helps students at the Faculty of Computers and Information, Tanta University, form graduation-project teams and work with their supervisors in one place — instead of scattered chats and spreadsheets.
 
-> **Demo status:** the previous Vercel deployment is currently offline, so there is no public live demo at the moment. The app runs locally with the steps below; screenshots will be added with the next deployment.
+## Live demo
+
+- **Live app:** https://vault-teams.vercel.app
+- **API:** https://tanta-vault-api.vercel.app
+
+The live app opens on a sign-in screen; the API root returns a health/status response.
 
 ## My role
 
@@ -61,30 +66,30 @@ npm run seed                # optional: seed demo data
 cd client
 npm install
 cp .env.example .env.local  # NEXT_PUBLIC_API_URL=http://localhost:5000
-npm run dev                 # http://localhost:3000
+npm run dev                 # client on http://localhost:3000
 ```
 
-Environment variables are documented in [`.env.example`](.env.example) (API) and [`client/.env.example`](client/.env.example) (client). Never commit a real `.env` file.
-
-## Tests & CI
+## Testing
 
 ```bash
-node --test tests/   # JWT sign/verify unit tests, no database needed
+npm test                    # API unit tests (node:test)
+cd client && npx tsc --noEmit   # client typecheck
 ```
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push to `main` and on pull requests: it syntax-checks the API sources, runs the unit tests, and typechecks the client.
+Both run in CI on every push and pull request to `main`.
+
+## Environment variables
+
+See `.env.example` (API) and `client/.env.example` (client). Never commit a real `.env` file.
 
 ## Roadmap
 
-- [x] `.env.example` files for the API and the client
-- [x] Basic unit tests and a CI workflow
-- [ ] Redeploy the public demo and add screenshots/GIFs of the main flows
-- [ ] API integration tests against a test database
+- [x] Redeploy a public demo (client + API) and link it here
+- [ ] Add screenshots / a short demo GIF
+- [ ] Document the REST API endpoints
+- [ ] End-to-end tests for the team-formation flow
+- [ ] Docker setup for one-command local development
 
+## License
 
-## Live demo
-
-- Frontend: https://vault-teams.vercel.app
-- Backend API: https://tanta-vault-api.vercel.app (health: https://tanta-vault-api.vercel.app/)
-- Hosting: Vercel Hobby (free, no card) for frontend and Express API; MongoDB Atlas free cluster.
-- Note: Socket.IO realtime is not persistent on serverless hosting; REST API is live.
+No license specified yet — all rights reserved by the author.
