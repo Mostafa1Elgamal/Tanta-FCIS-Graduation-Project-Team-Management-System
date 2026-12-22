@@ -80,3 +80,11 @@ GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on 
 - [x] Basic unit tests and a CI workflow
 - [ ] Redeploy the public demo and add screenshots/GIFs of the main flows
 - [ ] API integration tests against a test database
+
+
+## Live demo
+
+- Frontend: https://vault-teams.vercel.app
+- Backend API: https://tanta-vault-api.vercel.app (health: https://tanta-vault-api.vercel.app/)
+- Hosting: Vercel Hobby (free, no card) for frontend and Express API; MongoDB Atlas free cluster.
+- Note: Socket.IO realtime is not persistent on serverless hosting; REST API is live.
